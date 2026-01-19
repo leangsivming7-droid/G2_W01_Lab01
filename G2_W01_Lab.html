@@ -1,0 +1,289 @@
+<!-- ==============lab1.1============== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="main-title">Hello World!</p>
+    <button id="change-btn">Change title</button>
+
+</body>
+<script>
+    const title = document.getElementById('main-title');
+    const button = document.getElementById('change-btn');
+    button.addEventListener('click', ()=>{
+        title.textContent = 'Java is so FUN!';
+    });
+</script>
+</html>
+<!-- ==============lab1.2============== -->
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="box" style="width: 100px; height: 100px; background-color: blue;"></div>
+    <button id="color-btn">Turn Red</button>
+</body>
+<script>
+    const box = document.getElementById('box');
+    const button = document.getElementById('color-btn');
+    button.addEventListener('click', () => {
+        box.style.backgroundColor = 'red';
+    });
+</script>
+</html>
+<!-- ==============lab1.3============== -->
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="username" placeholder="Enter name">
+    <button id="greet-btn">Greet</button>
+    <p id="message"></p>
+</body>
+<script>
+    const nameInput = document.getElementById('username');
+    const btn = document.getElementById('greet-btn');
+    const Displaymessage = document.getElementById('message');
+    btn.addEventListener('click',function() {
+        const namevalue = nameInput.value;
+        if (namevalue == ""){
+            Displaymessage.textContent = "Please enter the name";
+            Displaymessage.style.color='red';
+        }else {
+             Displaymessage.textContent = namevalue;
+             Displaymessage.style.color='black';
+        }
+    })
+</script>
+</html>
+<!-- ==============lab1.4============== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2 id="counter-view">0</h2>
+    <button id="inc-btn">+1</button>
+</body>
+<script>
+    let counter = 0;
+    const counterview = document.getElementById('counter-view');
+    const incbtn = document.getElementById('inc-btn');
+    incbtn.addEventListener('click' , ()=>{
+        counter++;
+        counterview.textContent = counter;
+    });
+</script>
+</html>
+<!-- ==============lab1.5============== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="room" style="width: 200px; height: 200px; border: 1px solid black; background-color: white;"></div>
+    <button id="switch-btn">Light Switch</button>
+    <p id="status-text">Lights are ON</p>
+</body>
+<script>
+    let isLightOn = true;
+    const room = document.getElementById('room');
+    const btn = document.getElementById('switch-btn');
+    const status = document.getElementById('status-text')
+    function render (){
+        if (isLightOn){
+            room.style.backgroundColor =' white';
+            status.textContent = 'Lights are On';
+        }else{
+            room.style.backgroundColor = 'black';
+            status.textContent = 'Lights are Off';
+        }
+    }
+    btn.addEventListener('click',() =>{
+        isLightOn = !isLightOn;
+        render();
+    })
+</script>
+</html>
+<!-- ==============lab1.6============== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="card">
+        <h3 id="user-name"></h3>
+        <p id="user-role"></p>
+    </div>
+    <button id="promote-btn">Promote to Admin</button>
+</body>
+<script>
+    const name = document.getElementById('user-name');
+    const role = document.getElementById('user-role');
+    const btn = document.getElementById('promote-btn');
+    let user ={name: "sok" , role:  "student"}
+    function render(){
+        name.textContent = user.name;
+        role.textContent = user.role;
+    }
+    btn.addEventListener('click' , ()=>{
+        user.role = 'Admin';
+        render();
+    });
+    render();
+</script>
+</html>
+<!-- ==============lab1.7============== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fruit List</title>
+</head>
+<body>
+
+    <h2>Add Fruit</h2>
+
+    <input type="text" id="new-fruit" placeholder="Enter fruit name">
+    <button id="add-btn">Add</button>
+    <ul id="fruit-list"></ul>
+    <script>
+        const text = document.getElementById('new-fruit');
+        const addButton = document.getElementById('add-btn');
+        const fruitList = document.getElementById('fruit-list');
+        let fruitArray = [];
+        function renderFruits() {
+            fruitList.innerHTML = '';//clear everything in list
+            for (let i = 0; i < fruitArray.length; i++) {
+                const li = document.createElement('li');
+                li.innerHTML = fruitArray[i];
+                fruitList.appendChild(li);
+            }
+        }
+        addButton.addEventListener('click', () => {
+            if (text.value !== '') {
+                fruitArray.push(text.value);
+            }
+
+            text.value = '';
+            renderFruits();
+        });
+    </script>
+</body>
+</html>
+<!-- ==============lab1.8============== -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fruit List</title>
+</head>
+<body>
+
+<input id="fruitInput" placeholder="New fruit">
+<button id="btn">Add Fruit</button>
+<ul id="fruit-list"></ul>
+
+<script>
+  let fruits = ["Apple", "Banana"];
+  const list = document.querySelector("#fruit-list");
+
+  function renderFruits() {
+    list.innerHTML = "";
+    fruits.forEach(fruit => {
+      const li = document.createElement("li");
+      li.textContent = fruit;
+      list.appendChild(li);
+    });
+  }
+
+  document.querySelector("#btn").addEventListener("click", () => {
+    const value = document.querySelector("#fruitInput").value;
+    if (value) {
+      fruits.push(value);
+      renderFruits();
+    }
+  });
+  renderFruits();
+</script>
+</body>
+</html>
+<!-- ==============lab1.9============== -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fruit List</title>
+</head>
+<body>
+<div id="tasks"></div>
+<script>
+  let tasks = [
+    { title: "Do Homework", isUrgent: true },
+    { title: "Wash dishes", isUrgent: false }
+  ];
+  const container = document.querySelector("#tasks");
+  function renderTasks() {
+    container.innerHTML = "";
+    tasks.forEach(task => {
+      const div = document.createElement("div");
+      div.textContent = task.title;
+      div.style.color = task.isUrgent ? "red" : "black";
+      container.appendChild(div);
+    });
+  }
+  renderTasks();
+</script>
+</body>
+</html>
+<!-- ==============lab1.10============== -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fruit List</title>
+</head>
+<body>
+<input id="search" placeholder="Search">
+<ul id="list"></ul>
+<script>
+  let items = ["Book", "Pen", "Pencil", "Paper", "Backpack"];
+  const list = document.querySelector("#list");
+
+  function render(filterText = "") {
+    list.innerHTML = "";
+    items
+      .filter(item => item.toLowerCase().includes(filterText.toLowerCase()))
+      .forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+      });
+  }
+  document.querySelector("#search").addEventListener("input", e => {
+    render(e.target.value);
+  });
+
+  render();
+</script>
+
+</body>
+</html>
